@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exchange Rate</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>เครื่องมือแปลงสกุลเงิน</h1>
+    </div>
+
+    <div class="container">
+      <div class="box">
+        <div class="box-intro">
+          <p>อัตราแลกเปลี่ยนกลางของตลาด</p>
+          <p>
+            $1 <%= base_currency %> = <%= conversion_rate %> <%= target_currency
+            %>
+          </p>
+        </div>
+        <div>
+          <form action="/calculate" method="post">
+            <div class="currency-box">
+              <p>จำนวน</p>
+              <input
+                type="text"
+                name="baseAmount"
+                placeholder=""
+                value="<%= base_amount %>"
+                class="form-input"
+              />
+              <select
+                name="baseCurrency"
+                id="baseCurrency"
+                class="currency-dropdown"
+              >
+                <option value="USD" <%= base_currency === 'USD' ? 'selected' : '' %>>USD</option>
+                <option value="EUR" <%= base_currency === 'EUR' ? 'selected' : '' %>>EUR</option>
+                <option value="THB" <%= base_currency === 'THB' ? 'selected' : '' %>>THB</option>
+                <option value="JPY" <%= base_currency === 'JPY' ? 'selected' : '' %>>JPY</option>
+                <option value="GBP" <%= base_currency === 'GBP' ? 'selected' : '' %>>GBP</option>
+                <option value="CNY" <%= base_currency === 'CNY' ? 'selected' : '' %>>CNY</option>
+              </select>
+            </div>
+            <div class="currency-box">
+              <p>แปลงเป็น</p>
+              <input
+                type="text"
+                name="targetAmount"
+                placeholder=""
+                value="<%= conversion_result %>"
+                class="form-input"
+              />
+              <select
+                name="targetCurrency"
+                id="targetCurrency"
+                class="currency-dropdown"
+              >
+                <option value="USD" <%= target_currency === 'USD' ? 'selected' : '' %>>USD</option>
+                <option value="EUR" <%= target_currency === 'EUR' ? 'selected' : '' %>>EUR</option>
+                <option value="THB" <%= target_currency === 'THB' ? 'selected' : '' %>>THB</option>
+                <option value="JPY" <%= target_currency === 'JPY' ? 'selected' : '' %>>JPY</option>
+                <option value="GBP" <%= target_currency === 'GBP' ? 'selected' : '' %>>GBP</option>
+                <option value="CNY" <%= target_currency === 'CNY' ? 'selected' : '' %>>CNY</option>
+              </select>
+            </div>
+            <input type="submit" value="Calculate" id="btn-submit" />
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
